@@ -1,31 +1,46 @@
-# Adding Jupyter Notebooks & Creating Kernels (Required for Jupyter Notebooks)
-One common thing you will likely want is the ability to run Jupyter notebooks. (Notebooks allow users to execute codes in blocks and show data and visualizations each step along the way.) 
+# Use Jupyter notebooks and kernels
 
-In order to assess this functionality you will need to install:
+A Jupyter kernel is the Python process that runs notebook cells. Install the notebook application and `ipykernel` in the project environment, then register that environment as a kernel.
 
+## Install Jupyter in the project environment
 
-``` powershell
-pip install ipykernel jupyter
-```
-Note: If you are behind a corporate firewall, you may need to use the following command instead:
-``` powershell
-pip install ipykernel jupyter --proxy=http://your-corporate-proxy.com:8080
-```
-
-After that has been successfully installed. We need to register a kernel that enables code execution within the notebook. 
-
-To register the kernel, run the following command with the 2 required properties updated. For example:
+Create and activate a [virtual environment](Venv.md), then install the packages:
 
 ```powershell
-python -m ipykernel install --user --name=MY_ENVIRONMENT_NAME --display-name "MY CUSTOM DISPLAY NAME"
+python -m pip install ipykernel jupyter
 ```
-Where the MY_ENVIRONMENT_NAME is the name of your virtual environment and the MY CUSTOM DISPLAY NAME is the name you want to display in Jupyter Notebook for this kernel. For example, if you want to register a kernel for the `myenv` virtual environment with the display name "My Custom Environment", you would run:
+
+This installs the classic Jupyter Notebook application. To use JupyterLab instead, install `jupyterlab` in place of `jupyter`:
+
 ```powershell
-python -m ipykernel install --user --name=myenv --display-name "My Custom Environment"
+python -m pip install ipykernel jupyterlab
 ```
 
-This creates a new kernel found here to be used during execution: C:\Users\bperry\AppData\Roaming\jupyter\kernels\
+If your organization requires a proxy or private package index, use the settings and address supplied by your IT team.
 
-## Troubleshooting Jupyter Kernels
-- If kernels are corrupted or fail to start, you might want to consider deleting the respective folder in this folder location and rebuild a fresh Jupyter kernel to fix the issue.
-- Kernels have a JSON config file that stores a reference to where the virtual environment is stored. So if you move your folders it may corrupt you kernels and require you to rebuild them per above. Not a huge deal but its annoying so its best to avoid it. This is also the problem with sharing virtual environment folders with other. Its better for them to use the requirements file to build the environment locally than rely on one built by someone else. More on this later.
+## Register the environment as a kernel
+
+With the project environment active, run:
+
+```powershell
+python -m ipykernel install --user --name my-project --display-name "Python (my-project)"
+```
+
+Use a unique, simple value for `--name`; `--display-name` is the friendly name shown in the notebook's kernel menu. The command registers the Python interpreter that ran it. Select **Python (my-project)** from the notebook's kernel menu.
+
+Launch the notebook application from the same activated environment:
+
+```powershell
+jupyter notebook
+```
+
+If you installed JupyterLab instead, run `jupyter lab`.
+
+On Windows, per-user kernel specifications are usually stored under `%APPDATA%\jupyter\kernels`. The location can vary by operating system and Jupyter configuration.
+
+## Troubleshoot kernels
+
+- Run `jupyter kernelspec list` to see registered kernels.
+- If you recreate or move the environment, register it again; a kernel specification points to the environment's interpreter path.
+- To remove an obsolete registration, run `jupyter kernelspec uninstall my-project`, then register it again from the active environment.
+- Do not share or move the `.venv` directory. Share the project dependency file and recreate the environment on each machine; see [Requirements](Requirements.md).

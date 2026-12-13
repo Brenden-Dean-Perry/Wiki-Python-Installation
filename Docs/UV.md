@@ -1,130 +1,80 @@
-# UV
-UV is a third-party tool that allows you to manage multiple Python versions and virtual environments easily. It provides a simple command-line interface for creating, activating, and managing virtual environments or projects, making it a convenient option for developers who need to work with different Python versions.
+# Manage Python with uv
 
-Uv is built specifically for Python project management, acting as an all-in-one tool that can replace pip, pip-tools, virtualenv, pyenv, poetry, and twine. 
+[uv](https://docs.astral.sh/uv/) is a fast Python package and project manager. It can install Python versions, create virtual environments, resolve dependencies, and maintain a project lockfile. This guide covers two workflows: a standalone environment and a managed project. Use the project workflow when you want dependency metadata and a lockfile; use `uv pip` when you specifically want pip-style commands in an existing environment.
 
-## Installing UV
-1. Install UV using power shell by running the following command:
-``` powershell
-  powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+## Install uv on Windows
+
+Install with WinGet:
+
+```powershell
+winget install --id=astral-sh.uv -e
 ```
 
-This command downloads and executes the UV installation script from the official UV website. It will install UV on your system, allowing you to use it for managing Python environments.
+Close and reopen the terminal, then verify the installation:
 
-2. Once installed you can verify that UV has been installed correctly by running the following command:
-``` powershell
+```powershell
 uv --version
-```
-
-You can get a list of all the commands available to you by running:
-``` powershell
 uv help
 ```
 
-### Virtual Environment Management
+See the [official installation guide](https://docs.astral.sh/uv/getting-started/installation/) for other installation methods and platforms.
 
-You don't need a pyproject.toml or lockfile to make an environment:
-- Create a .venv folder. Note: this is the default name for a virtual environment folder. You can change it to whatever you want, but it is recommended to use .venv as the folder name for consistency.
-```powershell
-uv venv
-```
+## Standalone virtual environment
 
-- Example for creating a named environment: 
-```powershell
-uv venv my-env
-```
+You do not need a `pyproject.toml` to create an environment. From your project directory, create a `.venv` using the requested Python version:
 
-- You can also pick a Python version: 
 ```powershell
+uv python install 3.13
 uv venv --python 3.13
-```
-
-- Activating your virtual environment:
-	- macOS/Linux: source .venv/bin/activate
-	- Windows: .venv\Scripts\activate
-	
-
-### Project Management
-UV can also manage projects, which are directories that contain a Python environment and a set of dependencies. You can create a new project using the following command:
-``` powershell
-uv init PROJECT_NAME
-```
-Where the PROJECT_NAME is the name you want to give your project. 
-
-For example, if you want to create a project called `my-app`, you would run:
-```powershell
-uv init my-app		# creates a new project folder called my-app
-cd my-app		# change into the project folder
-uv add requests pytest  # installs requests and pytest into the project environment
-uv run pytest		# runs pytest in the project environment
-```
-
-### UV Package Management
-
-You can install packages into your project environment using pip with uv:
-```powershell
-uv pip install PACKAGE_NAME
-```
-Where the PACKAGE_NAME is the name of the package you want to install. For example, if you want to install the `requests` package, you would run:
-```powershell
+.\.venv\Scripts\Activate.ps1
 uv pip install requests
 ```
 
-Or you can add packages to your project environment using uv. You can install packages using the following command:
+Replace `3.13` with the version your project requires. On macOS or Linux, activate the environment with `source .venv/bin/activate`. You can also run `uv pip install` without activating by specifying the environment with `--python .venv`.
+
+`uv pip install` installs into an environment but does not add the dependency to a project's `pyproject.toml` or lockfile. For a managed project, use `uv add` instead.
+
+## Managed project
+
+Create a project, move into its directory, add dependencies, and run commands through uv:
+
+```powershell
+uv init my-app
+cd my-app
+uv add requests
+uv add --dev pytest
+uv run python --version
+uv run pytest
+```
+
+`uv init` creates project metadata. `uv add` records dependencies in `pyproject.toml` and updates `uv.lock`. `uv run` prepares the project environment before running the command, so manual activation is not required.
+
+Useful project commands:
+
 ```powershell
 uv add PACKAGE_NAME
-```
-
-Where the PACKAGE_NAME is the name of the package you want to install. For example, if you want to install the `requests` package, you would run:
-```powershell
-uv add requests
-```
-
-You can remove packages from the project environment using the following command:
-```powershell
 uv remove PACKAGE_NAME
-```
-
-Where the PACKAGE_NAME is the name of the package you want to remove. For example, if you want to remove the `requests` package from your project environment, you would run:
-```powershell
-uv remove requests
-```
-
-You can also use the sync command to synchronize your project environment. This will install any missing packages and remove any packages that are not present in your dependencies:
-```powershell
 uv sync
 ```
 
-You can also add packages from a requirements.txt file using the following command:
+`uv sync` installs the dependencies selected for the project from its lockfile. By default, it removes packages in the project environment that are not part of that selection. Commit `pyproject.toml` and `uv.lock`, but not `.venv`.
+
+To import dependencies from an existing requirements file, run this in an initialized project:
+
 ```powershell
 uv add -r requirements.txt
 ```
 
-You can create new dependency groups using the following command:
+## Optional dependency groups
+
+Use groups for tools needed only for development or a particular task. For example, add Jupyter packages to a `notebooks` group and run Jupyter with that group enabled:
+
 ```powershell
-uv group create GROUP_NAME
+uv add --group notebooks ipykernel jupyter
+uv run --group notebooks jupyter notebook
 ```
 
-Where the GROUP_NAME is the name of the dependency group you want to create. For example, if you want to create a dependency group called `dev`, you would run:
-```powershell
-uv group create dev
-```
+The default `dev` group is included in project syncs. For another group, such as `notebooks`, include it with `--group` when syncing or running commands. See the [uv dependency-group documentation](https://docs.astral.sh/uv/concepts/projects/dependencies/) for details.
 
-This is useful for organizing your dependencies into different groups, such as development dependencies, testing dependencies, or production dependencies.
-You may want to separate production dependencies from development dependencies. For example, you may want to install testing packages like pytest and coverage in a development group, but not in your production environment. This allows you to keep your production environment clean and free of unnecessary packages.
-
-Say you want jypter notebook and ipykernel installed in a development group, but not in your production environment. You would run:
-```powershell
-uv group create dev
-uv group add dev jupyter ipykernel
-```
-
-You can also do this in one command by running:
-```powershell
-uv add -g dev jupyter ipykernel
-```
-
-Then, when you want to install the development dependencies, you would run:
-```powershell
-uv add -g dev
+For a project built with `venv` and pip rather than uv, see [Venv](Venv.md) and [Requirements](Requirements.md).
 ```

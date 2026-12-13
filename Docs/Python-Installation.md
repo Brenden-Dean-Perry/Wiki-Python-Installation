@@ -1,63 +1,50 @@
-# Python Installation
-Below are the recommended steps for installing Python on your system.
+# Install Python
 
-Note: You can install more than one version of Python on your system. For example, you can have Python 3.11 and Python 3.12 installed at the same time.
+These instructions focus on Windows because the screenshots show the Windows installer. You can install more than one Python version side by side; use the version required by your project when creating its environment.
 
-## Standard Installation
-To install python, follow these steps:
-1. Visit the official Python website at [https://www.python.org/downloads/](https://www.python.org/downloads/).
-2. Download the latest stable version of Python for your operating system (Windows, macOS, or Linux).
-3. Run the installer and follow the installation instructions. Make sure to check the option to add Python to your system PATH during installation.
-	<u>Adding to your system PATH allows you to run Python from the command line without specifying the full path to the Python executable.</u>
-	See image below for an example of the installation process on Windows.
+## Install with the Windows installer
 
-![Python Installation on Windows](../Assets/Python-Installation.png)
+1. Download a supported release from the [official Python downloads page](https://www.python.org/downloads/).
+2. Run the installer. Follow its prompts and make sure the Python launcher (`py`) and pip are installed. Adding Python to `PATH` is optional when using the launcher, but can make the `python` command available in a terminal.
 
-4. Choose custom installation or when prompted, make sure you add python to your path variables and you select add python launcher. 
-Also, make sure pip is installed by default. However, you can always install pip yourself after if you need to.
+   ![Python Installation on Windows](../Assets/Python-Installation.png)
 
-![Python Installation Optional Features](../Assets/Python-Installation-Optional-Features.png)
-<u>Adding py launcher to your path variables allows you to use the `py` command in the command prompt to easily switch between different Python versions installed on your system.</u>
+   ![Python Installation Optional Features](../Assets/Python-Installation-Optional-Features.png)
 
-5. Advanced options: You can choose to install Python for all users or just for your user account. Installing for all users requires administrative privileges, while installing for your user account does not.
+3. Choose an all-users or per-user installation. An all-users installation may require administrator privileges.
 
-![Python Installation Advanced Features](../Assets/Python-Installation-Advanced-Options.png)
+   ![Python Installation Advanced Features](../Assets/Python-Installation-Advanced-Options.png)
 
-<u>Note:</u> If you are installing a new version of python (while you already have python installed) then you do not need to add pylauncher again or add python to your environment path since your path variable is likely already pointed to a version of the python code interpreter (python.exe). However, if you wanted to change your PC default version then you probably want to update the file path in your environment variable configuration.
+4. Open a new PowerShell window and verify the installation:
 
+   ```powershell
+   py --version
+   py -0p
+   ```
 
-6. After installing, verify that python has been installed and has been added to your command prompt path variables but entering the following commands in your terminal:
+   `py --version` reports the launcher's default Python version. `py -0p` lists installed Python versions and their paths. If you also added Python to `PATH`, you can check `python --version`.
 
-``` powershell
-python --version
-```
-Or if you correctly, added the launcher during installation:
+For other operating systems and current installer options, follow the instructions linked from the [official downloads page](https://www.python.org/downloads/).
 
-``` powershell
-py –version
-```
+## Install Python with uv
 
-This should return the version of Python that you installed. If you see an error message, it means that Python was not added to your system PATH correctly.
-
-## Python Installation using UV
-We can also install python using uv.
+If [uv](https://docs.astral.sh/uv/getting-started/installation/) is installed, it can download and manage Python versions independently of the standard installer:
 
 ```powershell
 uv python install 3.13
-```
-
-Multiple versions of python can be installed at once.
-``` powershell
-uv python install 3.13 3.14
-```
-
-List all the versions of python installed on your system using uv:
-``` powershell
 uv python list
 ```
 
-Pin a specific version of python to your system using uv:
-``` powershell
-uv python pin 3.13 
+Replace `3.13` with the version your project needs. You can install multiple versions by listing them in one command:
+
+```powershell
+uv python install 3.13 3.14
 ```
-Creates .python-version file in current directory
+
+To record a Python version for the current project, run this from the project directory:
+
+```powershell
+uv python pin 3.13
+```
+
+This writes a `.python-version` file in the current directory; it does not change a system-wide default. See [the uv guide](UV.md) for installation and project workflow details.
