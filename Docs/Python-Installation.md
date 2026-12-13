@@ -1,8 +1,9 @@
-## Python Installation
+# Python Installation
 Below are the recommended steps for installing Python on your system.
 
 Note: You can install more than one version of Python on your system. For example, you can have Python 3.11 and Python 3.12 installed at the same time.
 
+## Standard Installation
 To install python, follow these steps:
 1. Visit the official Python website at [https://www.python.org/downloads/](https://www.python.org/downloads/).
 2. Download the latest stable version of Python for your operating system (Windows, macOS, or Linux).
@@ -37,3 +38,26 @@ py –version
 ```
 
 This should return the version of Python that you installed. If you see an error message, it means that Python was not added to your system PATH correctly.
+
+## Python Installation using UV
+We can also install python using uv.
+
+```powershell
+uv python install 3.13
+```
+
+Multiple versions of python can be installed at once.
+``` powershell
+uv python install 3.13 3.14
+```
+
+List all the versions of python installed on your system using uv:
+``` powershell
+uv python list
+```
+
+Pin a specific version of python to your system using uv:
+``` powershell
+uv python pin 3.13 
+```
+Creates .python-version file in current directory

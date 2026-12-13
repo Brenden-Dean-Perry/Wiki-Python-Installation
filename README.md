@@ -53,4 +53,6 @@ In summary, my two recommended options for managing Python environments are venv
 See the [Python Installation](Docs/Python-Installation.md) page for detailed instructions on installing Python on your system.
 
 ## Environment Management Instructions
-See the [Environment Management](Docs/Environment-Management.md) page for detailed instructions on managing Python environments using venv, uv, Conda, Docker, or system Python.
+See the following pages for detailed instructions on managing Python environments:
+- [Venv Virtual Environments](Docs/Venv.md)
+- [UV](Docs/UV.md)
