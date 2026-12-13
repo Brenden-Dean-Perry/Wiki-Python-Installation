@@ -10,17 +10,17 @@ To install python, follow these steps:
 	<u>Adding to your system PATH allows you to run Python from the command line without specifying the full path to the Python executable.</u>
 	See image below for an example of the installation process on Windows.
 
-![Python Installation on Windows](./Assets/Python-Installation.png)
+![Python Installation on Windows](../Assets/Python-Installation.png)
 
 4. Choose custom installation or when prompted, make sure you add python to your path variables and you select add python launcher. 
 Also, make sure pip is installed by default. However, you can always install pip yourself after if you need to.
 
-![Python Installation Optional Features](./Assets/Python-Installation-Optional-Features.png)
+![Python Installation Optional Features](../Assets/Python-Installation-Optional-Features.png)
 <u>Adding py launcher to your path variables allows you to use the `py` command in the command prompt to easily switch between different Python versions installed on your system.</u>
 
 5. Advanced options: You can choose to install Python for all users or just for your user account. Installing for all users requires administrative privileges, while installing for your user account does not.
 
-![Python Installation Advanced Features](./Assets/Python-Installation-Advanced-Options.png)
+![Python Installation Advanced Features](../Assets/Python-Installation-Advanced-Options.png)
 
 <u>Note:</u> If you are installing a new version of python (while you already have python installed) then you do not need to add pylauncher again or add python to your environment path since your path variable is likely already pointed to a version of the python code interpreter (python.exe). However, if you wanted to change your PC default version then you probably want to update the file path in your environment variable configuration.
 
