@@ -104,9 +104,10 @@ pip install PACKAGE_NAME --proxy=http://my-company-proxy.com:8080
 
 4. Now if we run pip list to see what packages are installed in this environment, we see:
 
-Notice there is more than just “pip” and “requests.” That is because requests had other packages that it depends on to function. Therefore, pip installed those other dependencies as well. Also, if you go into your directory virtual environment, you will see that the packages for this environment are downloaded and saved in …Lib\site-packages\.
+Notice there is more than just “pip” and “requests.” That is because requests had other packages that it depends on to function. Therefore, pip installed those other dependencies as well.
+![Packages Installed](../Assets/After-Installing-Packages.png)
 
-![Packages Installed](../Assets/Pip-list-After-Install.png)
+Also, if you go into your directory virtual environment, you will see that the packages for this environment are downloaded and saved in …Lib\site-packages\.
 
 #### Warning!
 If you really wanted you could install packages to your global installation of python rather than to each virtual environment. This allows the package to be automatically shared within new environments. This may sound like a good idea, but you should avoid this since package conflicts can happen. Yes, it’s sort of annoying to install the same packages over and over again, but it is better than one rouge package from giving you compatibility errors across your environments. It can be a pain to fix. So just don’t do it! I am going to show you how to bulk load packages quicker below.
