@@ -34,7 +34,7 @@ Replace `3.13` with a Python version supported by the project. If PowerShell blo
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-If your organization requires a package index or proxy, use the configuration and address provided by your IT team; do not copy a sample proxy address literally. See [Venv](Venv.md) for environment setup details.
+If your organization requires a package index or proxy, see [Proxy](Proxy.md) and use only the configuration provided by your IT team. For environment setup details, see [Venv](Venv.md).
 
 ## Why not share the virtual environment folder?
 

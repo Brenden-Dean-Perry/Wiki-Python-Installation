@@ -67,7 +67,7 @@ Install a package with:
 python -m pip install requests
 ```
 
-If your organization requires a proxy or private package index, follow its instructions rather than using a guessed proxy address.
+If your organization requires a proxy or private package index, see [Proxy](Proxy.md) for configuration and troubleshooting guidance.
 
 ![Installing Packages](../Assets/Installing-Packages.png)
 

@@ -16,7 +16,7 @@ This installs the classic Jupyter Notebook application. To use JupyterLab instea
 python -m pip install ipykernel jupyterlab
 ```
 
-If your organization requires a proxy or private package index, use the settings and address supplied by your IT team.
+If your organization requires a proxy or private package index, see [Proxy](Proxy.md) and use the settings supplied by your IT team.
 
 ## Register the environment as a kernel
 
