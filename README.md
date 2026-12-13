@@ -3,31 +3,15 @@ A wiki to document Python installation and environment management.
 
 ## Table of Contents
 - [Introduction](#introduction)
-- [Installation](#installation)
+- [Recommended Python Version](#recommended-python-version)
 - [Environment Management Overview](#environment-management-overview)
+- [Installation Instructions](#installation-instructions)
+- [Environment Management Instructions](#environment-management-instructions)
 
 ## Introduction
 This wiki provides guidance on installing Python and managing Python environments. 
 
 It covers various installation methods, environment management options, and best practices for maintaining isolated project dependencies.
-
-## Installation
-Below are the recommended steps for installing Python on your system.
-
-Note: You can install more than one version of Python on your system. For example, you can have Python 3.11 and Python 3.12 installed at the same time.
-
-To install python, follow these steps:
-1. Visit the official Python website at [https://www.python.org/downloads/](https://www.python.org/downloads/).
-2. Download the latest stable version of Python for your operating system (Windows, macOS, or Linux).
-3. Run the installer and follow the installation instructions. Make sure to check the option to add Python to your system PATH during installation.
-
-	See image below for an example of the installation process on Windows.
-
-![Python Installation on Windows](./Assets/Python-Installation.png)
-
-4. Choose custom installation or when prompted, make sure you add python to your path variables and you select add python launcher. 
-Also, make sure pip is installed by default. However, you can always install pip yourself after if you need to.
-
 
 ### Recommended Python Version
 At the time of writing, I recommend installing Python 3.13.
@@ -59,3 +43,9 @@ In order of preference, here are the recommended options for managing Python env
 - **System Python**: Generally not recommended for managing project dependencies, as it can lead to conflicts and difficulties in maintaining consistent environments across different systems. <u>Packages installed system-wide can interfere with each other. Use only when necessary.</u>
 
 In summary, my two recommended options for managing Python environments are venv and uv.
+
+## Installation Instructions
+See the [Python Installation](Docs/Python-Installation.md) page for detailed instructions on installing Python on your system.
+
+## Environment Management Instructions
+See the [Environment Management](Docs/Environment-Management.md) page for detailed instructions on managing Python environments using venv, uv, Conda, Docker, or system Python.
