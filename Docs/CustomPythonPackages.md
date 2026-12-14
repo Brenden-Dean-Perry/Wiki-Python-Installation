@@ -1,37 +1,70 @@
-# Custom Python Packages
+# Create and install a custom Python package
 
-Custom Python packages are a way to organize and reuse code across multiple projects. This guide explains how to create a custom Python package, install it in a virtual environment, and use it in your projects.
+A package lets you organize code and reuse it across projects. This guide shows a basic `src`-layout package, how to make it installable, and how to install it from a GitHub repository. Install it into a [virtual environment](Venv.md) rather than shared or system Python.
 
-## Create Package
-1. Create a git repository where all files will be stored. In this case, the repo is called: “PythonLibrary.”
-2. Create a directory called `src` which is the root source files to be loaded.
-3. Create a directory under `src` which has the name of your library. In this case, I wanted my library to be called `MetaKit`.
-4. Create a file, `__init__.py` and place it in the main library directory. In this case, under the `MetaKit` directory. The `__init__.py` file is executed when the folder is initially imported. For example:
+## Create the package
 
-![Package Init](../Assets/CustomPackage/CustomPackageInit.png)
+Create a GitHub repository with this layout:
 
-See the results after import below:
-
-![Package Import](../Assets/CustomPackage/CustomPackageImport.png)
-
-(This file is helpful if you want functions or modules imported directly on initialization rather than requiring users to import functionality themselves.)
-
-5. The last step is to create a `pyproject.toml` file. This is where the package meta data is stored and loaded. (Note: whenever you roll out a new version of your package you must increment the version number or when you try to re-install a package it will not update the package since it will already think you are working with the correct version. Incrementing the version will allow updates to flow through to clients that download the package.)
-
-![Package PyProject](../Assets/CustomPackage/CustomPackageToml.png)
-
-6. Save all updates and push to update your GitHub repository.
-
-7. Now if you want your projects to use this package in another project you just need to install it.
-
-## Install Package from GitHub Project
-1. Install the package using pip as shown below:
-``` powershell
-pip install git+<<Your git URL.git>>
-
-# For example:
-pip install git+https://github.com/username/repository_name.git
+```text
+PythonLibrary/
+├── pyproject.toml
+└── src/
+    └── metakit/
+        └── __init__.py
 ```
-2. Import the module or class you want to use and use it!
 
-![Package Import](../Assets/CustomPackage/CustomPackageUsage.png)
+The directory under `src` is the importable package name. Use `__init__.py` to mark it as a regular package and, if useful, re-export selected functions or classes so callers can import them from `metakit`. Python executes this file when the package is imported; keep import-time work lightweight.
+
+![Example package initialization](../Assets/CustomPackage/CustomPackageInit.png)
+
+![Importing the package](../Assets/CustomPackage/CustomPackageImport.png)
+
+Add a `pyproject.toml` at the repository root so build tools know how to build and install the package. For example, this uses setuptools:
+
+```toml
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metakit"
+version = "0.1.0"
+description = "Reusable utilities for Python projects"
+requires-python = ">=3.13"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+```
+
+Change the description, supported Python version, and package version to match your project. The distribution name (`metakit`) is what pip installs; the import name comes from the package directory under `src`.
+
+![Example pyproject.toml](../Assets/CustomPackage/CustomPackageToml.png)
+
+Commit and push the files to GitHub. Make sure Git is installed on the computer where you install the package.
+
+## Install from GitHub
+
+Activate the virtual environment for the project that will use the package, then install from the repository URL:
+
+```powershell
+python -m pip install "git+https://github.com/username/repository.git"
+```
+
+Replace `username/repository` with the repository's owner and name. The repository must contain the `pyproject.toml` at its root. To install from a particular branch, tag, or commit, append `@ref` before the closing quote, for example `...repository.git@main`.
+
+To update a Git-installed package after pushing changes, run:
+
+```powershell
+python -m pip install --upgrade --force-reinstall "git+https://github.com/username/repository.git"
+```
+
+A Git URL installs the code at the selected ref; changing the package version is useful for tracking releases, but is not what selects a newer Git commit.
+
+Import the package in Python using its package directory name, for example:
+
+```python
+import metakit
+```
+
+![Using the installed package](../Assets/CustomPackage/CustomPackageUsage.png)

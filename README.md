@@ -21,6 +21,7 @@ For most projects, create a separate environment and install project packages th
 - [Run Python code](Docs/Using-Python.md)
 - [Create and use a `venv`](Docs/Venv.md)
 - [Record and recreate dependencies](Docs/Requirements.md)
+- [Create and install a custom Python package](Docs/CustomPythonPackages.md)
 - [Install packages behind a corporate proxy](Docs/Proxy.md)
 - [Use uv](Docs/UV.md)
 - [Use Jupyter notebooks and kernels](Docs/JupyterNotebooksAndKernels.md)
