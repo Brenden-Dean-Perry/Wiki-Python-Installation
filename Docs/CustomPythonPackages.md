@@ -45,7 +45,7 @@ Change the description, supported Python version, and package version to match y
 
 Commit and push the files to GitHub. Make sure Git is installed on the computer where you install the package.
 
-## Install from GitHub
+## Install from GitHub Repo
 
 Activate the virtual environment for the project that will use the package, then install from the repository URL:
 
