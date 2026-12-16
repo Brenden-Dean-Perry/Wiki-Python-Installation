@@ -2,6 +2,8 @@
 
 A package lets you organize code and reuse it across projects. This guide shows a basic `src`-layout package, how to make it installable, and how to install it from a GitHub repository. Install it into a [virtual environment](Venv.md) rather than shared or system Python.
 
+For the full lifecycle — the three names a project carries, how to inspect a built wheel, build backends, publishing, private indexes and authentication, and troubleshooting by symptom — see [Python packaging in depth](Packaging.md).
+
 ## Create the package
 
 Create a GitHub repository with this layout:
