@@ -206,6 +206,24 @@ Warnings:
 - Filenames and tags are case-sensitive parts of a URL.
 - Installing from a URL or a git ref records that origin in the installed metadata, so a later `pip install --upgrade my-package` against an index may not behave as you expect. Uninstall first when switching sources.
 
+### Installing from a GitHub release
+
+A release attaches built files to a tag, so the download URL is the one under `/releases/download/`, not the release page. For a specific version, install the asset directly:
+
+```powershell
+pip install https://github.com/you/my-package/releases/download/v1.0.0/my_package-1.0.0-py3-none-any.whl
+```
+
+There is no stable URL that always points at the *latest* wheel, because the version is part of the filename and changes with every release. To install the newest one, ask the API for the latest release and read the wheel's URL from it:
+
+```powershell
+$release = Invoke-RestMethod https://api.github.com/repos/you/my-package/releases/latest
+$wheel = ($release.assets | Where-Object name -like "*.whl").browser_download_url
+pip install $wheel
+```
+
+This installs whatever is latest *at that moment*; it does not let pip discover future versions. `pip install --upgrade` only tracks new releases against an index (PyPI or a private index), so publish there as well when consumers need real upgrades. See the sources table above.
+
 ## Private sources and authentication
 
 A file that is missing and a file you aren't allowed to see look identical from outside. GitHub, GitLab and Azure DevOps all return **404** rather than 403 for private resources, so that the existence of a private repository isn't leaked. A 404 therefore means "absent or forbidden", and the first diagnostic is to repeat the request with no credentials.
@@ -234,6 +252,16 @@ Invoke-RestMethod -Headers $auth https://api.github.com/repos/you/my-package/rel
 Invoke-WebRequest -Headers ($auth + @{ Accept = "application/octet-stream" }) -OutFile my_package-1.0.0-py3-none-any.whl https://api.github.com/repos/you/my-package/releases/assets/ASSET_ID
 pip install .\my_package-1.0.0-py3-none-any.whl
 ```
+
+For the *latest* private release, use the same two steps against `releases/latest` instead of a specific tag: `Invoke-RestMethod -Headers $auth https://api.github.com/repos/you/my-package/releases/latest`, then download the asset by its id as above.
+
+To install directly from a private repository rather than a release asset, pass the token to the `git+https` clone. Read it from an environment variable so it never lands in a script or a requirements file:
+
+```powershell
+pip install "git+https://$env:GH_TOKEN@github.com/you/my-package.git@v1.0.0"
+```
+
+Even here the token is visible to process listings and may be written to pip's logs, so prefer a git credential helper or pip's keyring support for anything beyond a one-off install; see the warnings below.
 
 Warnings:
 

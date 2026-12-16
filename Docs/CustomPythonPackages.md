@@ -63,6 +63,8 @@ python -m pip install --upgrade --force-reinstall "git+https://github.com/userna
 
 A Git URL installs the code at the selected ref; changing the package version is useful for tracking releases, but is not what selects a newer Git commit.
 
+To install from a published release asset instead of the repository, fetch the latest release, or install from a private repository with a personal access token, see [Python packaging in depth](Packaging.md).
+
 Import the package in Python using its package directory name, for example:
 
 ```python
